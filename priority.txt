@@ -1,0 +1,89 @@
+import java.util.*;
+
+public class priority {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter number of processes: ");
+        int n = sc.nextInt();
+
+        int pid[] = new int[n]; 
+        int at[] = new int[n]; 
+        int bt[] = new int[n];  
+        int pr[] = new int[n]; 
+        int ct[] = new int[n];  
+        int tat[] = new int[n]; 
+        int wt[] = new int[n]; 
+
+        for (int i = 0; i < n; i++) {
+            pid[i] = i + 1;
+            System.out.print("Enter Arrival Time for P" + pid[i] + ": ");
+            at[i] = sc.nextInt();
+            System.out.print("Enter Burst Time for P" + pid[i] + ": ");
+            bt[i] = sc.nextInt();
+            System.out.print("Enter Priority for P" + pid[i] + " (lower number = higher priority): ");
+            pr[i] = sc.nextInt();
+        }
+
+        for (int i = 0; i < n - 1; i++) {
+            for (int j = i + 1; j < n; j++) {
+                if (at[i] > at[j]) {
+                    int temp;
+
+                    temp = at[i];
+                    at[i] = at[j];
+                    at[j] = temp;
+
+                    temp = bt[i];
+                    bt[i] = bt[j];
+                    bt[j] = temp;
+
+                    temp = pid[i];
+                    pid[i] = pid[j];
+                    pid[j] = temp;
+
+                    temp = pr[i];
+                    pr[i] = pr[j];
+                    pr[j] = temp;
+                }
+            }
+        }
+
+        int time = 0; 
+        boolean[] done = new boolean[n]; 
+        int completed = 0; 
+
+        while (completed < n) {
+            int idx = -1; 
+            int highestPriority = Integer.MAX_VALUE;
+
+            for (int i = 0; i < n; i++) {
+                if (!done[i] && at[i] <= time && pr[i] < highestPriority) {
+                        highestPriority = pr[i];
+                        idx = i;
+                }
+            }
+
+            if (idx == -1) {
+                time++;
+            } else { 
+                time += bt[idx];
+                ct[idx] = time;
+                done[idx] = true;
+                completed++;
+            }
+        }
+
+        for (int i = 0; i < n; i++) {
+            tat[i] = ct[i] - at[i];
+            wt[i] = tat[i] - bt[i];
+        }
+
+        System.out.println("\nPID\tAT\tBT\tPR\tCT\tTAT\tWT");
+        for (int i = 0; i < n; i++) {
+            System.out.println("P" + pid[i] + "\t" + at[i] + "\t" + bt[i] + "\t" + pr[i] + "\t" + ct[i] + "\t" + tat[i] + "\t" + wt[i]);
+        }
+
+        sc.close();
+    }
+}

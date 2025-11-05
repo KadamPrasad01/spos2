@@ -1,0 +1,45 @@
+import java.util.*;
+
+public class lru{
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter number of pages: ");
+        int n = sc.nextInt();
+        System.out.print("Enter number of frames: ");
+        int frameCount = sc.nextInt();
+
+        int[] pages = new int[n];
+
+        System.out.println("Enter page reference string:");
+        for (int i = 0; i < n; i++) {
+            pages[i] = sc.nextInt();
+        }
+
+        List<Integer> frames = new ArrayList<>();
+        int pageFaults = 0;
+
+        System.out.println("\nPage Replacement Process (LRU):");
+
+        for (int page : pages) {
+            if (frames.contains(page)) {
+                frames.remove(Integer.valueOf(page));
+                frames.add(page);
+                System.out.println("Page " + page + " -> HIT | Frames: " + frames);
+            } 
+            else {
+                pageFaults++;
+                if (frames.size() < frameCount) {
+                    frames.add(page); 
+                } else{
+                    frames.remove(0); 
+                    frames.add(page);
+                }
+                System.out.println("Page " + page + " -> FAULT | Frames: " + frames);
+            }
+        }
+
+        System.out.println("\nTotal Page Faults: " + pageFaults);
+        sc.close();
+    }
+}

@@ -1,0 +1,72 @@
+import java.util.*;
+
+public class sjf{
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter number of processes: ");
+        int n = sc.nextInt();
+
+        int pid[] = new int[n];
+        int at[] = new int[n];
+        int bt[] = new int[n];
+        int rt[] = new int[n]; 
+        int ct[] = new int[n];
+        int tat[] = new int[n];
+        int wt[] = new int[n];
+
+        for (int i = 0; i < n; i++) {
+            pid[i] = i + 1;
+            System.out.print("Enter Arrival Time for P" + pid[i] + ": ");
+            at[i] = sc.nextInt();
+            System.out.print("Enter Burst Time for P" + pid[i] + ": ");
+            bt[i] = sc.nextInt();
+            rt[i] = bt[i];
+        }
+
+        int complete = 0; 
+        int time = 0; 
+        int minIndex = -1; 
+        int shortest = Integer.MAX_VALUE;
+        boolean check = false; 
+
+        while (complete != n){ 
+            shortest = Integer.MAX_VALUE;
+            minIndex = -1;
+
+            for (int j = 0; j < n; j++) {
+                if ((at[j] <= time) && (rt[j] < shortest) && rt[j] > 0) {
+                    shortest = rt[j]; 
+                    minIndex = j;
+                    check = true;
+                }
+            }
+
+            if (check == false) { 
+                time++;
+                continue;
+            }
+
+            rt[minIndex]--; 
+            time++; 
+
+            if (rt[minIndex] == 0) { 
+                complete++; 
+                check = false; 
+                ct[minIndex] = time; 
+            }
+        }
+
+        for (int i = 0; i < n; i++) {
+            tat[i] = ct[i] - at[i];
+            wt[i] = tat[i] - bt[i];
+        }
+
+        System.out.println("\nPID\tAT\tBT\tCT\tTAT\tWT");
+        for (int i = 0; i < n; i++) {
+            System.out.println("P" + pid[i] + "\t" + at[i] + "\t" + bt[i] + "\t" + ct[i] + "\t" + tat[i] + "\t" + wt[i]);
+        }
+
+        sc.close();
+    }
+}
